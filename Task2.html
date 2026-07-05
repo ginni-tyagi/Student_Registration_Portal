@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="Task2.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <div class="brand">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span>Student Portal</span>
+    </div>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#dashboard" class="active">Dashboard</a>
+      <a href="#students">Students</a>
+      <a href="#courses">Courses</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="navSearch" placeholder="Search student...">
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="layout" id="dashboard">
+
+  <section class="panel form-panel" id="formPanel">
+    <h2 id="formTitle"><i class="fa-solid fa-user-plus"></i> Add New Student</h2>
+    <form id="studentForm" novalidate>
+
+      <div class="field">
+        <label for="fullName">Full Name <span class="req">*</span></label>
+        <input type="text" id="fullName" name="fullName" placeholder="Full Name">
+        <span class="error-msg" id="err-fullName"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <input type="email" id="email" name="email" placeholder="e.g. xyz@gmail.com">
+        <span class="error-msg" id="err-email"></span>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" placeholder="10-digit number" maxlength="10">
+        <span class="error-msg" id="err-phone"></span>
+      </div>
+
+      <div class="field">
+        <label for="course">Course <span class="req">*</span></label>
+        <select id="course" name="course">
+          <option value="">Select Course</option>
+          <option>BCA</option>
+          <option>B.Tech CSE</option>
+          <option>B.Sc IT</option>
+          <option>MCA</option>
+          <option>BBA</option>
+          <option>MBA</option>
+        </select>
+        <span class="error-msg" id="err-course"></span>
+      </div>
+
+      <div class="field">
+        <label>Gender <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-pill"><input type="radio" name="gender" value="Male"> Male</label>
+          <label class="radio-pill"><input type="radio" name="gender" value="Female"> Female</label>
+          <label class="radio-pill"><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+        <span class="error-msg" id="err-gender"></span>
+      </div>
+
+      <div class="field">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob">
+      </div>
+
+      <div class="field">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="2" placeholder="Optional"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="photo">Profile Photo (Optional)</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+        <div class="photo-preview" id="photoPreview"></div>
+      </div>
+
+      <input type="hidden" id="editId">
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="resetBtn">Reset</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <i class="fa-solid fa-user-plus"></i> Register Student
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel list-panel" id="students">
+    <div class="list-header">
+      <h2><i class="fa-solid fa-users"></i> Registered Students</h2>
+      <div class="list-controls">
+        <select id="filterCourse">
+          <option value="">All Courses</option>
+        </select>
+        <select id="sortBy">
+          <option value="recent">Sort: Recent</option>
+          <option value="name">Sort: Name (A-Z)</option>
+          <option value="course">Sort: Course</option>
+        </select>
+        <button class="btn btn-outline" id="exportCsvBtn">
+          <i class="fa-solid fa-file-csv"></i> Export CSV
+        </button>
+      </div>
+    </div>
+
+    <div class="student-grid" id="studentGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <i class="fa-solid fa-user-graduate"></i>
+      <p>No students yet. Add your first student using the form.</p>
+    </div>
+  </section>
+</main>
+
+<section class="panel courses-panel" id="courses">
+  <h2><i class="fa-solid fa-book"></i> Courses Overview</h2>
+  <div class="course-grid" id="courseGrid"></div>
+  <div class="empty-state" id="coursesEmptyState" hidden>
+    <i class="fa-solid fa-book"></i>
+    <p>No courses yet. Register a student to see courses here.</p>
+  </div>
+</section>
+
+<section class="stats" id="statsSection">
+  <div class="stat-card">
+    <i class="fa-solid fa-user-graduate"></i>
+    <div class="stat-value" id="statTotal">0</div>
+    <div class="stat-label">Total Students</div>
+  </div>
+  <div class="stat-card">
+    <i class="fa-solid fa-person"></i>
+    <div class="stat-value" id="statMale">0</div>
+    <div class="stat-label">Male Students</div>
+  </div>
+  <div class="stat-card">
+    <i class="fa-solid fa-person-dress"></i>
+    <div class="stat-value" id="statFemale">0</div>
+    <div class="stat-label">Female Students</div>
+  </div>
+  <div class="stat-card">
+    <i class="fa-solid fa-book"></i>
+    <div class="stat-value" id="statCourses">0</div>
+    <div class="stat-label">Active Courses</div>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="footer-inner">
+    <div>
+      <h3><i class="fa-solid fa-graduation-cap"></i> Student Registration Portal</h3>
+      <p>A responsive student management dashboard.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#dashboard">Home</a>
+      <a href="#students">Students</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-envelope"></i> studentportal@email.com</p>
+      <p><i class="fa-solid fa-phone"></i> +91-9876543210</p>
+    </div>
+  </div>
+  <p class="copyright">© 2026 Student Portal</p>
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="Task2.js"></script>
+</body>
+</html>
